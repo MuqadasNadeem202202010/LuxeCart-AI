@@ -2,9 +2,7 @@ import { useState } from "react";
 import Navbar from "../components/Navbar";
 
 function Orders() {
-  const orders =
-    JSON.parse(localStorage.getItem("orders")) || [];
-
+  const orders = JSON.parse(localStorage.getItem("orders")) || [];
   const [showModal, setShowModal] = useState(false);
   const [reason, setReason] = useState("");
   const [selectedOrder, setSelectedOrder] = useState(null);
@@ -32,24 +30,17 @@ function Orders() {
                 Order {index + 1} | #{order.orderId}
               </h2>
 
-              <p className="text-gray-300 mb-2">
-                Customer: {order.name}
-              </p>
+              <p className="text-gray-300 mb-2">Customer: {order.name}</p>
 
               <p className="text-green-400 font-semibold mb-3">
                 Total: Rs. {(order.total || 0).toLocaleString()}
               </p>
 
-              <p className="text-yellow-400 mb-4">
-                Status: Processing ✅
-              </p>
+              <p className="text-yellow-400 mb-4">Status: Processing ✅</p>
 
               <button
                 onClick={() => {
-                  setSelectedOrder({
-                    order,
-                    index,
-                  });
+                  setSelectedOrder({ order, index });
                   setShowModal(true);
                 }}
                 className="bg-red-600 hover:bg-red-700 text-white px-4 py-2 rounded-xl mb-4 w-full md:w-auto"
@@ -70,9 +61,7 @@ function Orders() {
                     />
 
                     <div className="text-center md:text-left">
-                      <h3 className="text-white font-bold">
-                        {item.name}
-                      </h3>
+                      <h3 className="text-white font-bold">{item.name}</h3>
 
                       <p className="text-green-400">
                         Rs. {(item.price || 0).toLocaleString()}
@@ -103,9 +92,7 @@ function Orders() {
               ) : (
                 <textarea
                   value={reason}
-                  onChange={(e) =>
-                    setReason(e.target.value)
-                  }
+                  onChange={(e) => setReason(e.target.value)}
                   placeholder="Enter cancellation reason..."
                   className="w-full h-32 p-3 rounded-xl bg-slate-800 text-white mb-4"
                 />
@@ -116,32 +103,27 @@ function Orders() {
                   <button
                     onClick={() => {
                       if (!reason.trim()) {
-                        alert(
-                          "Please enter a reason"
-                        );
+                        alert("Please enter a reason");
                         return;
                       }
 
                       fetch(
-                        "http://localhost:5000/api/orders/cancel-order",
+                        "https://luxe-cart-ai-g3ka.vercel.app/api/orders/cancel-order",
                         {
                           method: "POST",
                           headers: {
                             "Content-Type": "application/json",
                           },
                           body: JSON.stringify({
-                            orderId:
-                              selectedOrder.order.orderId,
+                            orderId: selectedOrder.order.orderId,
                             reason,
                           }),
                         }
                       );
 
-                      const updatedOrders =
-                        orders.filter(
-                          (_, i) =>
-                            i !== selectedOrder.index
-                        );
+                      const updatedOrders = orders.filter(
+                        (_, i) => i !== selectedOrder.index
+                      );
 
                       localStorage.setItem(
                         "orders",

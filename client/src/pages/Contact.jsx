@@ -44,21 +44,10 @@ function Contact() {
                   Why Contact Us?
                 </h3>
 
-                <p className="text-gray-300 mb-2">
-                  ✅ Order Tracking
-                </p>
-
-                <p className="text-gray-300 mb-2">
-                  ✅ Product Information
-                </p>
-
-                <p className="text-gray-300 mb-2">
-                  ✅ Returns & Refunds
-                </p>
-
-                <p className="text-gray-300">
-                  ✅ Customer Support
-                </p>
+                <p className="text-gray-300 mb-2">✅ Order Tracking</p>
+                <p className="text-gray-300 mb-2">✅ Product Information</p>
+                <p className="text-gray-300 mb-2">✅ Returns & Refunds</p>
+                <p className="text-gray-300">✅ Customer Support</p>
               </div>
             </div>
 
@@ -101,7 +90,7 @@ function Contact() {
 
                   try {
                     const response = await fetch(
-                      "http://localhost:5000/api/contact/send-message",
+                      "https://luxe-cart-ai-g3ka.vercel.app/api/contact/send-message",
                       {
                         method: "POST",
                         headers: {
